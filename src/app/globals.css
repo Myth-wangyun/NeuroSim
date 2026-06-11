@@ -35,6 +35,15 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+
+  /* Neuroscience theme colors */
+  --color-neon-green: var(--neon-green);
+  --color-neon-blue: var(--neon-blue);
+  --color-neon-amber: var(--neon-amber);
+  --color-neon-purple: var(--neon-purple);
+  --color-deep-bg: var(--deep-bg);
+  --color-panel-bg: var(--panel-bg);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -43,95 +52,133 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
   --font-sans:
-    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', ui-sans-serif,
+    'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', ui-sans-serif,
     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     'Helvetica Neue', Arial, sans-serif;
   --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
-    'Courier New', monospace;
-  --font-serif:
-    'Noto Serif SC', 'Songti SC', 'SimSun', ui-serif, Georgia, Cambria,
-    'Times New Roman', Times, serif;
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    'Liberation Mono', 'Courier New', monospace;
 }
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background: oklch(0.08 0.02 260);
+  --foreground: oklch(0.92 0.01 260);
+  --card: oklch(0.13 0.02 260 / 0.85);
+  --card-foreground: oklch(0.92 0.01 260);
+  --popover: oklch(0.13 0.02 260);
+  --popover-foreground: oklch(0.92 0.01 260);
+  --primary: oklch(0.72 0.18 170);
+  --primary-foreground: oklch(0.1 0.02 260);
+  --secondary: oklch(0.18 0.02 260);
+  --secondary-foreground: oklch(0.88 0.01 260);
+  --muted: oklch(0.16 0.02 260);
+  --muted-foreground: oklch(0.6 0.03 260);
+  --accent: oklch(0.18 0.05 260);
+  --accent-foreground: oklch(0.92 0.01 260);
+  --destructive: oklch(0.6 0.22 25);
+  --border: oklch(0.22 0.03 260 / 0.6);
+  --input: oklch(0.22 0.03 260 / 0.6);
+  --ring: oklch(0.72 0.18 170);
+  --chart-1: oklch(0.72 0.18 170);
+  --chart-2: oklch(0.62 0.18 240);
+  --chart-3: oklch(0.65 0.18 45);
+  --chart-4: oklch(0.58 0.18 300);
+  --chart-5: oklch(0.68 0.18 190);
+
+  /* Neuroscience custom tokens */
+  --neon-green: #00e5a0;
+  --neon-blue: #4da6ff;
+  --neon-amber: #ff8c42;
+  --neon-purple: #b388ff;
+  --deep-bg: #0a0e1a;
+  --panel-bg: #141b2d;
+
+  --sidebar-background: oklch(0.12 0.02 260);
+  --sidebar-foreground: oklch(0.8 0.02 260);
+  --sidebar-primary: oklch(0.72 0.18 170);
+  --sidebar-primary-foreground: oklch(0.1 0.02 260);
+  --sidebar-accent: oklch(0.18 0.03 260);
+  --sidebar-accent-foreground: oklch(0.9 0.01 260);
+  --sidebar-border: oklch(0.22 0.03 260 / 0.6);
+  --sidebar-ring: oklch(0.72 0.18 170);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: oklch(0.08 0.02 260);
+  --foreground: oklch(0.92 0.01 260);
+  --card: oklch(0.13 0.02 260 / 0.85);
+  --card-foreground: oklch(0.92 0.01 260);
+  --popover: oklch(0.13 0.02 260);
+  --popover-foreground: oklch(0.92 0.01 260);
+  --primary: oklch(0.72 0.18 170);
+  --primary-foreground: oklch(0.1 0.02 260);
+  --secondary: oklch(0.18 0.02 260);
+  --secondary-foreground: oklch(0.88 0.01 260);
+  --muted: oklch(0.16 0.02 260);
+  --muted-foreground: oklch(0.6 0.03 260);
+  --accent: oklch(0.18 0.05 260);
+  --accent-foreground: oklch(0.92 0.01 260);
+  --destructive: oklch(0.6 0.22 25);
+  --border: oklch(0.22 0.03 260 / 0.6);
+  --input: oklch(0.22 0.03 260 / 0.6);
+  --ring: oklch(0.72 0.18 170);
+  --chart-1: oklch(0.72 0.18 170);
+  --chart-2: oklch(0.62 0.18 240);
+  --chart-3: oklch(0.65 0.18 45);
+  --chart-4: oklch(0.58 0.18 300);
+  --chart-5: oklch(0.68 0.18 190);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 }
 
-body {
-  @apply font-sans;
+/* Neuroscience-specific utilities */
+@layer utilities {
+  .glow-green {
+    box-shadow: 0 0 15px rgba(0, 229, 160, 0.3), 0 0 30px rgba(0, 229, 160, 0.1);
+  }
+  .glow-blue {
+    box-shadow: 0 0 15px rgba(77, 166, 255, 0.3), 0 0 30px rgba(77, 166, 255, 0.1);
+  }
+  .glow-purple {
+    box-shadow: 0 0 15px rgba(179, 136, 255, 0.3), 0 0 30px rgba(179, 136, 255, 0.1);
+  }
+  .text-glow-green {
+    text-shadow: 0 0 10px rgba(0, 229, 160, 0.5);
+  }
+  .pulse-neuron {
+    animation: neuron-pulse 2s ease-in-out infinite;
+  }
+  .bg-grid-hex {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5l25 14.5v29L30 63 5 48.5v-29L30 5zm0 5L12.5 22v16L30 48l17.5-10V22L30 10z' fill='none' stroke='rgba(179,136,255,0.08)' stroke-width='1'/%3E%3C/svg%3E");
+  }
+}
+
+@keyframes neuron-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--deep-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.3 0.03 260);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.4 0.03 260);
 }

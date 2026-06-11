@@ -1,73 +1,47 @@
 import type { Metadata } from 'next';
 import { Inspector } from 'react-dev-inspector';
 import './globals.css';
+import { NavBar } from '@/components/NavBar';
 
 export const metadata: Metadata = {
   title: {
-    default: '新应用 | 扣子编程',
-    template: '%s | 扣子编程',
+    default: 'NeuroSim | 海马体神经活动预测平台',
+    template: '%s | NeuroSim',
   },
   description:
-    '扣子编程是一款一站式云端 Vibe Coding 开发平台。通过对话轻松构建智能体、工作流和网站，实现从创意到上线的无缝衔接。',
+    '基于深度学习的生物机制与神经科学模拟平台——使用CNN+LSTM模型预测小鼠海马体CA1区域神经活动，可视化位置细胞与网格细胞编码机制。',
   keywords: [
-    '扣子编程',
-    'Coze Code',
-    'Vibe Coding',
-    'AI 编程',
-    '智能体搭建',
-    '工作流搭建',
-    '网站搭建',
-    '网站部署',
-    '全栈开发',
-    'AI 工程师',
+    '神经科学',
+    '深度学习',
+    '海马体',
+    '位置细胞',
+    '网格细胞',
+    'CNN',
+    'LSTM',
+    '神经活动预测',
+    '计算神经科学',
+    '认知地图',
   ],
-  authors: [{ name: 'Coze Code Team', url: 'https://code.coze.cn' }],
-  generator: 'Coze Code',
-  // icons: {
-  //   icon: '',
-  // },
+  authors: [{ name: 'NeuroSim Team' }],
   openGraph: {
-    title: '扣子编程 | 你的 AI 工程师已就位',
+    title: 'NeuroSim | 海马体神经活动预测平台',
     description:
-      '我正在使用扣子编程 Vibe Coding，让创意瞬间上线。告别拖拽，拥抱心流。',
-    url: 'https://code.coze.cn',
-    siteName: '扣子编程',
-    locale: 'zh_CN',
+      '基于深度学习的生物机制与神经科学模拟平台，探索认知地图编码机制。',
     type: 'website',
-    // images: [
-    //   {
-    //     url: '',
-    //     width: 1200,
-    //     height: 630,
-    //     alt: '扣子编程 - 你的 AI 工程师',
-    //   },
-    // ],
-  },
-  // twitter: {
-  //   card: 'summary_large_image',
-  //   title: 'Coze Code | Your AI Engineer is Here',
-  //   description:
-  //     'Build and deploy full-stack applications through AI conversation. No env setup, just flow.',
-  //   // images: [''],
-  // },
-  robots: {
-    index: true,
-    follow: true,
   },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
-  const isDev = process.env.COZE_PROJECT_ENV === 'DEV';
-
+}) {
   return (
-    <html lang="en">
-      <body className={`antialiased`}>
-        {isDev && <Inspector />}
-        {children}
+    <html lang="zh-CN" className="dark">
+      <body className="min-h-screen bg-deep-bg antialiased">
+        <Inspector />
+        <NavBar />
+        <main className="pt-16">{children}</main>
       </body>
     </html>
   );

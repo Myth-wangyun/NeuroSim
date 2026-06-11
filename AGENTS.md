@@ -1,4 +1,6 @@
-# 项目上下文
+# NeuroSim — 海马体神经活动预测平台
+
+基于深度学习的生物机制与神经科学模拟网页应用，使用 CNN+LSTM 模型预测小鼠海马体 CA1 区域神经活动。
 
 ### 版本技术栈
 
@@ -7,29 +9,53 @@
 - **Language**: TypeScript 5
 - **UI 组件**: shadcn/ui (基于 Radix UI)
 - **Styling**: Tailwind CSS 4
+- **ML**: TensorFlow.js 4.x
+- **Visualization**: D3.js, Canvas API
+- **Design**: 深色神经科学主题 (DESIGN.md)
 
 ## 目录结构
 
 ```
 ├── public/                 # 静态资源
 ├── scripts/                # 构建与启动脚本
-│   ├── build.sh            # 构建脚本
-│   ├── dev.sh              # 开发环境启动脚本
-│   ├── prepare.sh          # 预处理脚本
-│   └── start.sh            # 生产环境启动脚本
 ├── src/
-│   ├── app/                # 页面路由与布局
-│   ├── components/ui/      # Shadcn UI 组件库
-│   ├── hooks/              # 自定义 Hooks
-│   ├── lib/                # 工具库
-│   │   └── utils.ts        # 通用工具函数 (cn)
-│   └── server.ts           # 自定义服务端入口
-├── next.config.ts          # Next.js 配置
-├── package.json            # 项目依赖管理
-└── tsconfig.json           # TypeScript 配置
+│   ├── app/
+│   │   ├── page.tsx            # 首页
+│   │   ├── layout.tsx          # 根布局
+│   │   ├── globals.css         # 全局样式 (神经科学主题)
+│   │   ├── data/page.tsx       # 数据探索页
+│   │   ├── model/page.tsx      # 模型训练页
+│   │   ├── visualization/page.tsx # 神经可视化页
+│   │   ├── results/page.tsx    # 成果展示页
+│   │   └── api/
+│   │       ├── data/fetch/     # 数据获取 API
+│   │       ├── data/preprocess/ # 数据预处理 API
+│   │       ├── model/train/    # 模型训练 API
+│   │       └── model/predict/  # 模型预测 API
+│   ├── components/
+│   │   ├── ui/                 # Shadcn UI 组件库
+│   │   ├── NavBar.tsx          # 导航栏
+│   │   ├── PlaceCellMap.tsx    # 位置细胞空间映射
+│   │   ├── GridCellHexMap.tsx  # 网格细胞六边形图
+│   │   ├── NeuralActivityHeatmap.tsx # 神经活动热力图
+│   │   ├── ModelArchDiagram.tsx # 模型架构图
+│   │   └── TrainingChart.tsx   # 训练曲线图
+│   ├── lib/
+│   │   ├── utils.ts            # 通用工具函数
+│   │   ├── neural-model.ts     # CNN+LSTM 模型定义
+│   │   └── data-processor.ts   # 数据处理与预处理
+│   └── server.ts               # 自定义服务端入口
+├── DESIGN.md                # 设计规范
+├── next.config.ts           # Next.js 配置
+└── package.json             # 项目依赖管理
 ```
 
-- 项目文件（如 app 目录、pages 目录、components 等）默认初始化到 `src/` 目录下。
+## 关键设计决策
+
+- **Canvas 渲染**: 所有科学可视化使用 Canvas API 直接绘制，避免 DOM 性能瓶颈
+- **客户端渲染**: 模型训练和可视化组件使用 'use client'，在浏览器端运行
+- **合成数据**: 演示模式使用合成数据模拟真实神经科学数据集
+- **Figshare 集成**: 预留 Figshare API 接口用于获取真实数据集
 
 ## 包管理规范
 
